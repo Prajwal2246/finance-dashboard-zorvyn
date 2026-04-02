@@ -53,6 +53,14 @@ const transactionSlice = createSlice({
     setSortBy: (state, action) => {
       state.sortBy = action.payload;
     },
+    updateTransaction: (state, action) => {
+      const { id } = action.payload;
+      const index = state.allTransaction.findIndex((trxn) => trxn.id === id);
+      if (index != -1) {
+        state.allTransaction[index] = action.payload;
+      }
+    },
+    
   },
 });
 
@@ -94,5 +102,6 @@ export const {
   setSearchQuery,
   setFilterCategory,
   setSortBy,
+  updateTransaction,
 } = transactionSlice.actions;
 export default transactionSlice.reducer;
