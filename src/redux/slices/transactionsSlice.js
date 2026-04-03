@@ -18,7 +18,7 @@ const initialState = {
     },
     {
       id: 2,
-      amount: 5000,
+      amount: 1000,
       category: "Food",
       type: "expense",
       date: "2026-03-02",
