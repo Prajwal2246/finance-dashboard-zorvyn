@@ -1,7 +1,16 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setRole } from "../redux/slices/transactionsSlice";
-import { BarChart, XAxis, YAxis, Tooltip, Legend, Bar } from "recharts";
+import {
+  BarChart,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  Bar,
+  PieChart,
+  Pie,
+} from "recharts";
 
 function Dashboard() {
   const dispatch = useDispatch();
@@ -42,6 +51,11 @@ function Dashboard() {
         day: "numeric",
       }),
     }));
+
+  const pieData = [
+    { name: "Income", value: totalIncome, fill: "#22c55e" },
+    { name: "Expense", value: totalExpense, fill: "#ef4444" },
+  ];
 
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white shadow rounded-lg border border-gray-200 font-sans text-gray-900 mt-8">
@@ -114,21 +128,44 @@ function Dashboard() {
       </div>
 
       {/* Time based Visualization Component */}
-      <div>
-        <h3 className="font-bold text-2xl text-gray-500  mb-12 tracking-wider">
-          Date vs Income/Expense
-        </h3>
-        <BarChart width={800} height={400} data={groupedData}
-        barCategoryGap="10%"
-        barGap={4}
-        >
-          <XAxis dataKey="shortDate" type="category" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Bar dataKey="income" fill="#22c55e" />
-          <Bar dataKey="expense" fill="#ef4444" />
-        </BarChart>
+      <div className="flex flex-col lg:flex-row justify-between">
+        <div>
+          <h3 className="font-bold text-2xl text-gray-500  mb-12 tracking-wider">
+            Date vs Income/Expense
+          </h3>
+          <BarChart
+            width={500}
+            height={400}
+            data={groupedData}
+            barCategoryGap="10%"
+            barGap={4}
+          >
+            <XAxis dataKey="shortDate" type="category" />
+            <YAxis />
+            <Tooltip />
+            <Legend />
+            <Bar dataKey="income" fill="#22c55e" />
+            <Bar dataKey="expense" fill="#ef4444" />
+          </BarChart>
+        </div>
+
+        <div>
+          <h3 className=" pt-12 font-bold text-2xl text-gray-500   tracking-wider">
+            Income vs Expense
+          </h3>
+          <PieChart width={500} height={400} responsive>
+            <Pie
+              data={pieData}
+              dataKey="value"
+              nameKey="name"
+              cx="50%"
+              cy="50%"
+              label
+            />
+            <Tooltip />
+            <Legend />
+          </PieChart>
+        </div>
       </div>
     </div>
   );
