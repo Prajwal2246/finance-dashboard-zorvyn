@@ -28,6 +28,7 @@ const initialState = {
   filterCategory: "All", //all or income or expense
   sortBy: "date", //date or amount
   searchQuery: "",
+  mode: "light",
 };
 const transactionSlice = createSlice({
   name: "transactions",
@@ -60,7 +61,11 @@ const transactionSlice = createSlice({
         state.allTransaction[index] = action.payload;
       }
     },
+    toggleTheme: (state, action) => {
+      state.mode = state.mode === "light" ? "dark" : "light";
+    },
     
+
   },
 });
 
@@ -103,5 +108,7 @@ export const {
   setFilterCategory,
   setSortBy,
   updateTransaction,
+  toggleTheme,
+
 } = transactionSlice.actions;
 export default transactionSlice.reducer;

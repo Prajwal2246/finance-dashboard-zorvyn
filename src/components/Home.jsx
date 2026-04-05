@@ -1,10 +1,14 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 function Home() {
-  // Shared styling for enterprise consistency
+  const mode = useSelector((state) => state.transactions.mode);
+
   const cardClass =
-    "bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full";
+    mode === "light"
+      ? "bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      : "bg-gray-800  p-6 rounded-lg border border-gray-700 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full";
   const iconWrapperClass =
     "w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4";
   const titleClass = "text-lg font-semibold text-gray-900 mb-2";

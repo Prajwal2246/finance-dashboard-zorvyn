@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setRole } from "../redux/slices/transactionsSlice";
+import { addTransaction, setRole } from "../redux/slices/transactionsSlice";
 import {
   BarChart,
   XAxis,
@@ -13,6 +13,8 @@ import {
 } from "recharts";
 
 function Dashboard() {
+  const [expenseval, setExpenseVal] = useState("");
+  const [incomeVal, setIncomeVal] = useState("");
   const dispatch = useDispatch();
 
   const storeval = useSelector(
@@ -57,9 +59,33 @@ function Dashboard() {
     { name: "Expense", value: totalExpense, fill: "#ef4444" },
   ];
 
+  const addExpense = () => {
+    const newTransaction = {
+      id: Date.now(),
+      amount: Number(expenseval),
+      category: "Other",
+      type: "expense",
+      date: new Date().toISOString(),
+    };
+    dispatch(addTransaction(newTransaction));
+    setExpenseVal("");
+  };
+  const addIncome = () => {
+    const newTransaction = {
+      id: Date.now(),
+      amount: Number(incomeVal),
+      category: "Other",
+      type: "income",
+      date: new Date().toISOString(),
+    };
+    dispatch(addTransaction(newTransaction));
+    setIncomeVal("");
+  };
+
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-white shadow rounded-lg border border-gray-200 font-sans text-gray-900 mt-8">
+    <div className="max-w-6xl m-2  mx-auto p-6 bg-white shadow rounded-lg border border-gray-200 font-sans text-gray-900 mt-8">
       {/* Header & Controls */}
+
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 pb-6 border-b border-gray-200">
         <h2 className="text-xl font-semibold text-gray-900">
           Financial Dashboard
@@ -124,6 +150,64 @@ function Dashboard() {
               maximumFractionDigits: 2,
             })}
           </p>
+        </div>
+      </div>
+
+      {/* add income expense  */}
+      <div className="m-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Income Card */}
+        <div className="rounded-2xl border border-green-200 bg-white  p-6 shadow-sm">
+          <label
+            htmlFor="income"
+            className="block text-sm font-semibold text-green-700 dark:text-green-400 uppercase tracking-wider mb-3"
+          >
+            Add Income
+          </label>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="income"
+              placeholder="Enter income amount"
+              value={incomeVal}
+              onChange={(e) => setIncomeVal(e.target.value)}
+              className="flex-1 rounded-xl border border-gray-300  bg-gray-50  px-4 py-3 text-black  placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+            />
+
+            <button className="rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow hover:bg-green-700 active:scale-95 transition-all duration-150"
+            onClick={addIncome}
+            >
+              Add Income
+            </button>
+          </div>
+        </div>
+
+        {/* Expense Card */}
+        <div className="rounded-2xl border border-red-200 bg-white  p-6 shadow-sm">
+          <label
+            htmlFor="expense"
+            className="block text-sm font-semibold text-red-700 dark:text-red-400 uppercase tracking-wider mb-3"
+          >
+            Add Expense
+          </label>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="expense"
+              value={expenseval}
+              onChange={(e) => setExpenseVal(e.target.value)}
+              placeholder="Enter expense amount"
+              className="flex-1 rounded-xl border border-gray-300  bg-gray-50  text-black  px-4 py-3  placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition "
+            />
+
+            <button
+              className="rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow hover:bg-red-700 active:scale-95 transition-all duration-150"
+              onClick={addExpense}
+            >
+              Add Expense
+            </button>
+          </div>
         </div>
       </div>
 
